@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Testes, demo e gráfico
+        run: |
+          chmod +x bin/ara156
+          go vet ./...
+          go test ./... -count=1
+          ./bin/ara156 demo
+          ./bin/ara156 quiz exemplo/quiz-exemplo.json
+          ./bin/ara156 grafico /tmp/ara156-grafico.svg
+          diff assets/grafico.svg /tmp/ara156-grafico.svg
